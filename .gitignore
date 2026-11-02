@@ -7,8 +7,6 @@ logs
 coverage
 *.tsbuildinfo
 *.bak
-.env
-.env.local
 .env.*.local
 
 # Upstream reference (AGPL-3.0) — local-only, never commit
