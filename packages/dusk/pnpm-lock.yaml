@@ -105,10 +105,10 @@ importers:
         version: link:packages/dsh-bridge
       '@earendil-works/pi-ai':
         specifier: 0.80.6
-        version: 0.80.6(patch_hash=ba8ed726a49dbae25d6871297718ce26e45a491ec81e2183810cf018c0ec0206)(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)
+        version: 0.80.6(patch_hash=ba8ed726a49dbae25d6871297718ce26e45a491ec81e2183810cf018c0ec0206)(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)
       '@earendil-works/pi-coding-agent':
         specifier: 0.80.3
-        version: 0.80.3(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)
+        version: 0.80.3(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)
       '@firecrawl/anydoc':
         specifier: 0.1.3
         version: 0.1.3
@@ -215,8 +215,8 @@ importers:
         specifier: 6.0.1
         version: 6.0.1
       ws:
-        specifier: ^8.21.0
-        version: 8.21.0
+        specifier: ^8.23.0
+        version: 8.23.2
     devDependencies:
       '@ai-sdk/amazon-bedrock':
         specifier: ^4.0.96
@@ -1021,7 +1021,7 @@ importers:
         version: 8.4.2
       openai:
         specifier: ^6.15.0
-        version: 6.49.0(@aws-sdk/credential-provider-node@3.972.78)(@smithy/signature-v4@5.6.12)(ws@8.21.0)(zod@4.3.4)
+        version: 6.49.0(@aws-sdk/credential-provider-node@3.972.78)(@smithy/signature-v4@5.6.12)(ws@8.23.2)(zod@4.3.4)
       oxlint:
         specifier: ^1.56.0
         version: 1.56.0(oxlint-tsgolint@0.17.4)
@@ -1624,7 +1624,7 @@ importers:
         version: 0.1.0-rc.7(1b165c0b687652478be7b7375cfce4e5)
       '@deepseek-ai/dsh-llm-pi-ai':
         specifier: 0.1.0-rc.7
-        version: 0.1.0-rc.7(patch_hash=9c4deb543997ef0b40cf4a39f177e8edbb42c486c74e756bfdd451b0620c28ed)(f7ae9251ac6ed3aea4ba81fe21cb22b3)
+        version: 0.1.0-rc.7(patch_hash=9c4deb543997ef0b40cf4a39f177e8edbb42c486c74e756bfdd451b0620c28ed)(5b3357edfe9e6588881974b0ca2b2d35)
       '@deepseek-ai/dsh-llm-retry':
         specifier: 0.1.0-rc.7
         version: 0.1.0-rc.7(f6ee553b5544017c93f5bcbec0012ce3)
@@ -5603,18 +5603,21 @@ packages:
   '@opentelemetry/sdk-trace-base@2.0.0':
     resolution: {integrity: sha512-qQnYdX+ZCkonM7tA5iU4fSRsVxbFGml8jbxOgipRGMFHKaXKHQ30js03rTobYjKjIfnOsZSbHKWF0/0v0OQGfw==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
 
   '@opentelemetry/sdk-trace-base@2.2.0':
     resolution: {integrity: sha512-xWQgL0Bmctsalg6PaXExmzdedSp3gyKV8mQBwK/j9VGdCDu2fmXIb2gAehBKbkXCpJ4HPkgv3QfoJWRT4dHWbw==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
 
   '@opentelemetry/sdk-trace-node@2.2.0':
     resolution: {integrity: sha512-+OaRja3f0IqGG2kptVeYsrZQK9nKRSpfFrKtRBq4uh6nIB8bTBgaGvYQrQoRrQWQMA5dK5yLhDMDc0dvYvCOIQ==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
@@ -7163,6 +7166,9 @@ packages:
   '@smithy/core@3.31.1':
     resolution: {integrity: sha512-CyogUINxvi7C7LDsh8Syo6hVJOT9ckz4rG8dRZfTJ8r91HkMY59PnNooaj7WcHyxEkxPfBAmbgztZU+xTo76lg==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.2.10':
     resolution: {integrity: sha512-3bsMLJJLTZGZqVGGeBVFfLzuRulVsGTj12BzRKODTHqUABpIr0jMN1vN3+u6r2OfyhAQ2pXaMZWX/swBK5I6PQ==}
@@ -7303,6 +7309,9 @@ packages:
   '@smithy/smithy-client@4.12.0':
     resolution: {integrity: sha512-R8bQ9K3lCcXyZmBnQqUZJF4ChZmtWT5NLi6x5kgWx5D+/j0KorXcA0YcFg/X5TOgnTCy1tbKc6z2g2y4amFupQ==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with
+        this version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/types@4.7.1':
     resolution: {integrity: sha512-WwP7vzoDyzvIFLzF5UhLQ6AsEx/PvSObzlNtJNW3lLy+BaSvTqCU628QKVvcJI/dydlAS1mSHQP7anKcxDcOxA==}
@@ -11094,6 +11103,7 @@ packages:
 
   fetch-socks@1.3.2:
     resolution: {integrity: sha512-vkH5+Zgj2yEbU57Cei0iyLgTZ4OkEKJj56Xu3ViB5dpsl599JgEooQ3x6NVagIFRHWnWJ+7K0MO0aIV1TMgvnw==}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
   fflate@0.8.2:
     resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
@@ -11358,6 +11368,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -15690,8 +15701,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -17812,7 +17823,7 @@ snapshots:
       '@deepseek-ai/schemastery': 3.18.1
       eventsource-parser: 3.1.1
 
-  '@deepseek-ai/dsh-llm-pi-ai@0.1.0-rc.7(patch_hash=9c4deb543997ef0b40cf4a39f177e8edbb42c486c74e756bfdd451b0620c28ed)(f7ae9251ac6ed3aea4ba81fe21cb22b3)':
+  '@deepseek-ai/dsh-llm-pi-ai@0.1.0-rc.7(patch_hash=9c4deb543997ef0b40cf4a39f177e8edbb42c486c74e756bfdd451b0620c28ed)(5b3357edfe9e6588881974b0ca2b2d35)':
     dependencies:
       '@deepseek-ai/cordis': 4.0.1(@deepseek-ai/cordis-plugin-include@1.0.6)(@deepseek-ai/cordis-plugin-loader@1.0.2)
       '@deepseek-ai/dsh-attachment': 0.1.0-rc.7(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-brand@0.1.0-rc.7(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.7(@deepseek-ai/cordis@4.0.1)))(@deepseek-ai/dsh-invariants@0.1.0-rc.7(@deepseek-ai/cordis@4.0.1))
@@ -17823,7 +17834,7 @@ snapshots:
       '@deepseek-ai/dsh-settings': 0.1.0-rc.7(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-brand@0.1.0-rc.7(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.7(@deepseek-ai/cordis@4.0.1)))(@deepseek-ai/dsh-invariants@0.1.0-rc.7(@deepseek-ai/cordis@4.0.1))(@deepseek-ai/schemastery@3.18.1)
       '@deepseek-ai/dsh-timeout': 0.1.0-rc.7(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.7(@deepseek-ai/cordis@4.0.1))
       '@deepseek-ai/schemastery': 3.18.1
-      '@earendil-works/pi-ai': 0.82.1(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.4.3))(supports-color@8.1.1)(ws@8.21.0)(zod@4.4.3)
+      '@earendil-works/pi-ai': 0.82.1(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.4.3))(supports-color@8.1.1)(ws@8.23.2)(zod@4.4.3)
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
       - bufferutil
@@ -18361,9 +18372,9 @@ snapshots:
 
   '@e965/xlsx@0.20.3': {}
 
-  '@earendil-works/pi-agent-core@0.80.10(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)':
+  '@earendil-works/pi-agent-core@0.80.10(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)':
     dependencies:
-      '@earendil-works/pi-ai': 0.80.10(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)
+      '@earendil-works/pi-ai': 0.80.10(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)
       ignore: 7.0.5
       typebox: 1.1.38
       yaml: 2.8.2
@@ -18378,7 +18389,7 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@0.80.10(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)':
+  '@earendil-works/pi-ai@0.80.10(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)':
     dependencies:
       '@anthropic-ai/sdk': 0.91.1(zod@4.3.4)
       '@aws-sdk/client-bedrock-runtime': 3.1048.0
@@ -18388,7 +18399,7 @@ snapshots:
       '@smithy/node-http-handler': 4.7.3
       http-proxy-agent: 7.0.2(supports-color@8.1.1)
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.78)(@smithy/signature-v4@5.6.12)(ws@8.21.0)(zod@4.3.4)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.78)(@smithy/signature-v4@5.6.12)(ws@8.23.2)(zod@4.3.4)
       partial-json: 0.1.7
       typebox: 1.1.38
     transitivePeerDependencies:
@@ -18402,7 +18413,7 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@0.80.6(patch_hash=ba8ed726a49dbae25d6871297718ce26e45a491ec81e2183810cf018c0ec0206)(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)':
+  '@earendil-works/pi-ai@0.80.6(patch_hash=ba8ed726a49dbae25d6871297718ce26e45a491ec81e2183810cf018c0ec0206)(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)':
     dependencies:
       '@anthropic-ai/sdk': 0.91.1(zod@4.3.4)
       '@aws-sdk/client-bedrock-runtime': 3.1048.0
@@ -18412,7 +18423,7 @@ snapshots:
       '@smithy/node-http-handler': 4.7.3
       http-proxy-agent: 7.0.2(supports-color@8.1.1)
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.78)(@smithy/signature-v4@5.6.12)(ws@8.21.0)(zod@4.3.4)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.78)(@smithy/signature-v4@5.6.12)(ws@8.23.2)(zod@4.3.4)
       partial-json: 0.1.7
       typebox: 1.1.38
     transitivePeerDependencies:
@@ -18426,7 +18437,7 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@0.82.1(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.4.3))(supports-color@8.1.1)(ws@8.21.0)(zod@4.4.3)':
+  '@earendil-works/pi-ai@0.82.1(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.4.3))(supports-color@8.1.1)(ws@8.23.2)(zod@4.4.3)':
     dependencies:
       '@anthropic-ai/sdk': 0.91.1(zod@4.4.3)
       '@aws-sdk/client-bedrock-runtime': 3.1048.0
@@ -18436,7 +18447,7 @@ snapshots:
       '@smithy/node-http-handler': 4.7.3
       http-proxy-agent: 7.0.2(supports-color@8.1.1)
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
-      openai: 6.15.0(ws@8.21.0)(zod@4.4.3)
+      openai: 6.15.0(ws@8.23.2)(zod@4.4.3)
       partial-json: 0.1.7
       typebox: 1.1.38
     transitivePeerDependencies:
@@ -18447,10 +18458,10 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-coding-agent@0.80.3(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)':
+  '@earendil-works/pi-coding-agent@0.80.3(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)':
     dependencies:
-      '@earendil-works/pi-agent-core': 0.80.10(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)
-      '@earendil-works/pi-ai': 0.80.6(patch_hash=ba8ed726a49dbae25d6871297718ce26e45a491ec81e2183810cf018c0ec0206)(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.21.0)(zod@4.3.4)
+      '@earendil-works/pi-agent-core': 0.80.10(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)
+      '@earendil-works/pi-ai': 0.80.6(patch_hash=ba8ed726a49dbae25d6871297718ce26e45a491ec81e2183810cf018c0ec0206)(@aws-sdk/credential-provider-node@3.972.78)(@modelcontextprotocol/sdk@1.27.1(supports-color@8.1.1)(zod@4.3.4))(@smithy/signature-v4@5.6.12)(supports-color@8.1.1)(ws@8.23.2)(zod@4.3.4)
       '@earendil-works/pi-tui': 0.80.10
       '@silvia-odwyer/photon-node': 0.3.4
       chalk: 5.6.2
@@ -18982,7 +18993,7 @@ snapshots:
       google-auth-library: 10.6.2(supports-color@8.1.1)
       p-retry: 4.6.2
       protobufjs: 7.6.2
-      ws: 8.21.0
+      ws: 8.23.2
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.27.1(supports-color@8.1.1)(zod@4.3.4)
     transitivePeerDependencies:
@@ -18995,7 +19006,7 @@ snapshots:
       google-auth-library: 10.6.2(supports-color@8.1.1)
       p-retry: 4.6.2
       protobufjs: 7.6.2
-      ws: 8.21.0
+      ws: 8.23.2
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.27.1(supports-color@8.1.1)(zod@4.3.4)
     transitivePeerDependencies:
@@ -19008,7 +19019,7 @@ snapshots:
       google-auth-library: 10.6.2(supports-color@8.1.1)
       p-retry: 4.6.2
       protobufjs: 7.6.2
-      ws: 8.21.0
+      ws: 8.23.2
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.27.1(supports-color@8.1.1)(zod@4.4.3)
     transitivePeerDependencies:
@@ -19458,7 +19469,7 @@ snapshots:
       lodash.pickby: 4.6.0
       protobufjs: 7.6.2
       qs: 6.15.0
-      ws: 8.21.0
+      ws: 8.23.2
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -19673,7 +19684,7 @@ snapshots:
   '@mistralai/mistralai@2.2.6(@opentelemetry/api@1.9.0)':
     dependencies:
       '@opentelemetry/semantic-conventions': 1.43.0
-      ws: 8.21.0
+      ws: 8.23.2
       zod: 4.4.3
       zod-to-json-schema: 3.25.1(zod@4.4.3)
     optionalDependencies:
@@ -23635,7 +23646,7 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 2.0.0
       vitest: 3.2.7(@types/debug@4.1.13)(@types/node@24.10.4)(@vitest/browser@3.2.7)(@vitest/ui@3.2.7)(esbuild@0.25.12)(jiti@2.7.0)(jsdom@26.1.0(supports-color@8.1.1))(msw@2.12.7(@types/node@24.10.4)(typescript@5.8.3))(supports-color@8.1.1)(tsx@4.21.0)(yaml@2.8.2)
-      ws: 8.21.0
+      ws: 8.23.2
     optionalDependencies:
       playwright: 1.57.0
     transitivePeerDependencies:
@@ -27201,7 +27212,7 @@ snapshots:
       whatwg-encoding: 3.1.1
       whatwg-mimetype: 4.0.0
       whatwg-url: 14.2.0
-      ws: 8.21.0
+      ws: 8.23.2
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - bufferutil
@@ -28683,16 +28694,16 @@ snapshots:
       is-docker: 2.2.1
       is-wsl: 2.2.0
 
-  openai@6.15.0(ws@8.21.0)(zod@4.4.3):
+  openai@6.15.0(ws@8.23.2)(zod@4.4.3):
     optionalDependencies:
-      ws: 8.21.0
+      ws: 8.23.2
       zod: 4.4.3
 
-  openai@6.49.0(@aws-sdk/credential-provider-node@3.972.78)(@smithy/signature-v4@5.6.12)(ws@8.21.0)(zod@4.3.4):
+  openai@6.49.0(@aws-sdk/credential-provider-node@3.972.78)(@smithy/signature-v4@5.6.12)(ws@8.23.2)(zod@4.3.4):
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.78
       '@smithy/signature-v4': 5.6.12
-      ws: 8.21.0
+      ws: 8.23.2
       zod: 4.3.4
 
   openapi-types@12.1.3: {}
@@ -30321,7 +30332,7 @@ snapshots:
       recast: 0.23.11
       semver: 7.8.5
       use-sync-external-store: 1.6.0(react@19.2.3)
-      ws: 8.21.0
+      ws: 8.23.2
     optionalDependencies:
       prettier: 3.8.1
     transitivePeerDependencies:
@@ -31516,7 +31527,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.21.0: {}
+  ws@8.23.2: {}
 
   wsl-utils@0.1.0:
     dependencies:
